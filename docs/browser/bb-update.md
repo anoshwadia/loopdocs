@@ -6,19 +6,25 @@
 
 > Regardless of build method, this is an **update** and will install over your existing app; your **settings are maintained including your current CGM and Pump.**
 
-**For most, the *Loop* app is configured for automatic build, so you only need to come to this page if the automatic build failed.**
+**The build update process is supposed to be automatic as of Loop 3.4.0 or newer, but *GitHub* disables the automated build action for many people. That means you need to enable the action and start the build yourself.**
 
-**Be sure to update to the latest version of Loop - automatic build was restored for v3.14.7 and newer**
+* We recommend you do that once a month
+* [What Manual Action is Required?](automatic.md#what-manual-action-is-required){: target="_blank" }
 
 ???+ info "Time Estimate (click to open/close)"
     Manually update and build the *Loop* App
 
     - 5 min: Check *Apple* account status
-    - 5 min: Update version if a new one is available
+    - 5 min: Unless you're a developer or tester, make sure your Default Branch is set to main
+    - 5 min: Update version if a new one is available (Update Fork)
+    - 15 min: Add customizations to build_loop.yml (if customizations are desired)
     - 5 min: Start the Build
     - 1 hour: Wait for the build to complete and appear in the *TestFlight* app on your phone
         * depends on *GitHub*, *Apple* and *TestFlight*
     - 5 min: Install from *TestFlight* onto your phone
+
+If you have any issues with your build, provide your GitHub Loopworkspace repository URL to mentors on Facebook or Zulipchat.  Do not post photos or screenshots.
+
 
     Once a Year certificates must be renewed
 
@@ -26,21 +32,15 @@
 
     One Time: Complete the information for the Digital Service Act Compliance
 
-    * This is a new requirement that must be completed one time
+    * This is a one-time requirement
     * See [Digital Service Act Compliance](prepare-app.md#digital-service-act-compliance){: target="_blank" } for instructions
 
 ???+ abstract "Page Summary (click to open/close)"
-    **The *Loop* app must be built at least every 90 days when you build with a browser - this is *TestFlight* requirement.**
+    **The *Loop* app must be updated at least every 90 days when you build with a browser - this is *TestFlight* requirement.**
 
     Most users will start at [How to Update or Rebuild](#how-to-update-or-rebuild):
 
-    * If currently using verion 3.4.0 or newer, builds are supposed to be automatic, but are being disabled by GitHub ([for Loop, not other OS-AID](https://github.com/orgs/community/discussions/181236)), so you should check the status monthly
-    * In addition to that monthly check, expect to do these actions:
-        * Your *Apple Developer* account must be active
-        * All agreements must be signed for your *Apple Developer* account
-        * Once a year, you need to update renew certificates, but this is automatic with `Loop 3.6.0` and newer versions
-
-    If you are running `Loop-dev`, be sure to review these instructions but modify for the branch you are using: refer to [Build Loop dev with Browser](build-dev-browser.md)
+    If you are running `Loop-dev`, be sure to review these instructions but modify for the branch you are using: refer to [Build Loop dev with Browser](build-dev-browser.md).  Most users should be running `Loop-main`.
 
 ???+ question "FAQs (click to open/close)"
     - **"What is an update?"** Anytime you want to change versions or if your *TestFlight* build is about to expire, follow the instructions on this page.
@@ -257,9 +257,10 @@ The bullets below show typical messages when you are building the `main` branch.
 Refer to graphic below as you follow the steps to build the *Loop* app. The numbers highlighted in the graphic correspond to numbers in parentheses in the bullet list below:
 
 * (1) Click on the `Actions` tab
-* (2) Select the `4. Build Loop Auto` workflow on the left
+* (2) Select the `4. Build Loop` workflow on the left
     * If using a mobile browser, be sure to use landscape mode to more closely match how *GitHub* looks on a computer.
-* If you only see `4. Build Loop` and the action is disabled, update to the latest version of `main` and return to actions, you will no longer need to do step (3) from the graphic
+* (3) If the action shows as disabled, click `Enable workflow`; otherwise skip this step
+    * If you see `4. Build Loop Auto` or `4. Build Loop Manual`, your fork is older than v3.14.12: update to the latest version of `main` and return to actions
 * (4) Look on the right and click `Run workflow` to  see the dropdown
 * (5) Click on the green `Run workflow` button in the dropdown
 * Wait ~25 min for the build to complete successfully
@@ -272,7 +273,7 @@ Refer to graphic below as you follow the steps to build the *Loop* app. The numb
 
 If a new release is announced at [Current Release](../version/releases.md#current-release){: target="_blank" }, look to see if there are instructions about extra steps required with the release. 
 
-> When `Loop 3.14.7` was released, you needed to transfer any desired customizations from the `buld_loop.yml` file to the `build_loop_auto.yml` file. This is a one-time action, only needed for the *Loop* app. See [Automatic Build](automatic.md#automatic-build){: target="_blank" }.
+> When `Loop 3.14.12` was released, the schedule moved back to the `build_loop.yml` file. Only if you added customizations to the `build_loop_auto.yml` file, copy them into `build_loop.yml`. This is a one-time action, only needed for the *Loop* app. See [Automatic Build](automatic.md#automatic-build){: target="_blank" }.
 
 > Check out the [Ahead and Behind](#ahead-and-behind) instructions.
 
