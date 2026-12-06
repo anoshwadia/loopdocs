@@ -6,26 +6,26 @@ A RileyLink compatible device is required to use the *Loop* app with Medtronic p
 
 The device uses the RileyLink protocol to communicate information to/from your pump by radio communications and to/from your iPhone using Bluetooth. You will need the device within range of your phone and pump so that these communications can happen. Put it in a purse, pocket, SPIbelt. Clip it to a backpack, belt, or bra...but please do bring it with you..
 
-Purchase information for these devices is found in [RileyLink Compatible Devices](../build/rileylink.md#rileylink-compatible-devices)
+Purchase information for these devices is found in [RileyLink Compatible Devices](../intro/rileylink.md#rileylink-compatible-devices)
 
 ## Adding or Changing RileyLink
 
 You can add or change the RileyLink compatible device in use without affecting the pump that is connected to the Loop app.  You can even have [more than one connected](#using-more-than-one-device), although only one will be used at a time.
 
-If you are connecting to a new Medtronic pump or switching between Medtronic and Omnipod, please follow the [Change Pump Type](../loop-3/add-pump.md#change-pump-type) instructions under Set up App.
+If you are connecting to a new Medtronic pump or switching between Medtronic and Omnipod, please follow the [Change Pump Type](../setup/add-pump.md#change-pump-type) instructions under Set up App.
 
 
 Change Connected Devices:
 
   * Open the Pump Menu for your connected pump
-    * [OmniPod Eros](../loop-3/omnipod.md#devices){: target="_blank" }
-    * [Medtronic](../loop-3/medtronic.md#devices){: target="_blank" }
+    * [OmniPod Eros](../pumps/omnipod.md#devices){: target="_blank" }
+    * [Medtronic](../pumps/medtronic.md#devices){: target="_blank" }
   * Scroll down to the DEVICES section
   * There should already be at least one device listed
   * Power on your new device and look for a new device to appear in the list
   * If this device has never been connected before, it might appear as a blank line with a slider beside it - if so, slide the slider to turn it green and then the device name should appear
   * You can now turn sliders on or off to select which device you want to use with your connected pump
-  * Refer to the [RileyLink Menu](../loop-3/rileylink.md) for instructions on personalizing your device name
+  * Refer to the [RileyLink Menu](../pumps/rileylink.md) for instructions on personalizing your device name
 
 ![Select an existing or new link under DEVICES in pump menu](img/add-change-rl.svg){width="300"}
   {align="center"}
@@ -76,12 +76,12 @@ While you are out of the communication range for your RileyLink compatible devic
 
 The electronics are not waterproof but there are waterproof cases available and some have wireless charging available. Check with the manufacturer.
 
-[RileyLink Compatible Device Information](../build/rileylink.md#rileylink-compatible-devices)
+[RileyLink Compatible Device Information](../intro/rileylink.md#rileylink-compatible-devices)
 
 
 ## Firmware version
 
-In Loop settings, tap on your pump, find your device (RileyLink or other) and tap on that menu. The figure below shows firmware specific to the RileyLink. If you have another type of device, the firmware value reported will be different. (Note - the displays for Ema, Orange and Riley have been updated to include device-specific features as shown in the [RileyLink Display](../loop-3/rileylink.md) page.  The graphic below shows the original RileyLink display.)
+In Loop settings, tap on your pump, find your device (RileyLink or other) and tap on that menu. The figure below shows firmware specific to the RileyLink. If you have another type of device, the firmware value reported will be different. (Note - the displays for Ema, Orange and Riley have been updated to include device-specific features as shown in the [RileyLink Display](../pumps/rileylink.md) page.  The graphic below shows the original RileyLink display.)
 
 ![Expected firmware display under device menu for post-Aug 2018 RileyLink](img/rl-firmware.jpg){width="350"}
 {align="center"}
@@ -113,7 +113,7 @@ A number of OrangeLink Pro devices were shipped with FW2.6 and for people who al
 !!! warning "Firmware/Hardware Labeling"
     Earlier versions of the OrangeLink firmware did not put the hardware (HW) version and the firmware version (FW) in the "correct" location to hand off to Loop for interpretation. Do not worry if you are running on any FW version 1.x or 2.x and your HW version number doesn't say 1.0 or 1.1. This has been fixed for FW versions 3.x.
 
-    Loop 3 is compatible with the OrangeLink.
+    The *Loop* app is compatible with the OrangeLink.
 
 ## RileyLink Information
 
@@ -164,7 +164,7 @@ Since the best practice is to charge your RileyLink overnight while you sleep, a
 
 ### What are the differences between the RileyLink Medtronic and Omnipod Antennas?
 
-There are two types of antennas for RileyLinks; each antenna is optimized for the pump you are using. Otherwise they are identical. See [RileyLink Compatible Devices](../build/rileylink.md#rileylink-compatible-devices) for other devices.  The OrangeLink has both antennas included in its design and can talk to either Medtronic or Omnipod.  The EmaLink requires selection for type of pump.
+There are two types of antennas for RileyLinks; each antenna is optimized for the pump you are using. Otherwise they are identical. See [RileyLink Compatible Devices](../intro/rileylink.md#rileylink-compatible-devices) for other devices.  The OrangeLink has both antennas included in its design and can talk to either Medtronic or Omnipod.  The EmaLink requires selection for type of pump.
 
 !!! note ""
     The color of the RileyLink circuit board in the photos below is irrelevant.

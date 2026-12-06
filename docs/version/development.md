@@ -1,6 +1,6 @@
 ## Overview
 
-The early history of the *Loop* app was touched on in the introductory [*LoopDocs* Overview: Development History](../intro/overview-intro.md#development-history){: target="_blank"} section.
+The early history of the *Loop* app is in [Development History](overview-version.md#development-history){: target="_blank"}.
 
 The [*Loop* Releases](releases.md){: target="_blank"}  page lists releases since version 3.0 in reverse chronological order. For older release history, check out [*Loop* 2 and older](releases-version2.md){: target="_blank"} .
 
@@ -9,10 +9,17 @@ The current released version of the *Loop* app is always in the `main` branch of
 
 ### Relationship with *Tidepool Loop*
 
-*Tidepool Loop* is an independent version of *Loop*. *Tidepool Loop* started with *Loop* code, added safety features, and additional FDA approved device integrations. Much of the *Tidepool Loop* improvements are also published as open source, which volunteers in the community are free to incorporate back into *Loop*. The device integrations for *Tidepool Loop* are generally closed source when required by device manufacturers.
+*Tidepool Loop* is an independent version of *Loop*. *Tidepool Loop* started with *Loop* code, added safety features, and additional FDA-cleared device integrations. Much of the *Tidepool Loop* improvements are also published as open source, which volunteers in the community are free to incorporate back into *Loop*. The device integrations for *Tidepool Loop* are generally closed source when required by device manufacturers.
+
+*Tidepool Loop* and the *Loop* app use different version numbers:
+
+| *Tidepool Loop* | *Loop* app |
+|---|---|
+| 1.0, cleared by the FDA | Similar to *Loop* 3, plus community features |
+| 2.0, submitted to the FDA | Its open-source parts are being brought into `next-dev`, which will become *Loop* 4 |
 
 * In 2019, the non-profit *Tidepool* organization partnered with the JAEB Foundation to review outcomes from volunteers using *Loop*
-    * *Tidepool* successfully submitted *Tidepool Loop* to the Federal Drug Administration as an approved automated insulin delivery system
+    * *Tidepool Loop* was cleared by the U.S. Food and Drug Administration (FDA) as an automated insulin delivery system
     * *Tidepool Loop* is available now, please see their website for more information: [*Tidepool Loop*](https://www.tidepool.org/tidepool-loop)
 * In 2022, some of the *Tidepool* open-source code was brought into the *Loop* project by dedicated volunteers and eventually released as *Loop* 3
     * The traditional OS-AID process of community volunteers providing updates continued throughout
@@ -30,7 +37,7 @@ The next version of the *Loop* app is developed using branches.
     * Sometimes there are breaking changes
         * A breaking change is when you can build the new branch over your existing app, but cannot go backwards without deleting your app from your phone
     * We are bringing in updates for Tidepool in a special branch `next-dev`
-        * Note that you can probably go backward to `main` or `dev` from `next-dev` but it is not guaranteed
+        * You can go back to `main` or `dev` from `next-dev` without deleting the app, see [Status for `next-dev` Branch](#status-for-next-dev-branch)
 * In addition there are specific feature branches that enable users to test new pump and cgm managers or features for existing managers before they are added to the `dev` branch
 * You should only test a development or feature branch if you are willing to be an active participant with the developers:
     * [Monitor announcements in zulipchat](https://loop.zulipchat.com/#narrow/channel/144182-development) 
@@ -42,14 +49,12 @@ Please read this entire page before using any version of *Loop* other than the r
 
 ## Updates in `dev`
 
-This section provides a permanent link for the overview of changes to `dev` compared to the current release: [`Loop v3.14.13`](releases.md#v31413-highlights){: target="_blank" }.
+This section provides a permanent link for the overview of changes to `dev` compared to the current release: [`Loop v3.14.15`](releases.md#v31415-highlights){: target="_blank" }.
 
 The `dev` branch is subject to frequent updates. Follow along in zulipchat for information about those updates.
 
 * Although the [Status for `dev` Branch](#status-for-dev-branch) is not necessarily updated with every commit to `dev`, it provides a table of updates to `dev` between releases with additional information as needed
 * For additional information, the commit history is found here: [LoopWorkspace dev branch commit history](https://github.com/LoopKit/LoopWorkspace/commits/dev/)
-
-Those on the Dana pump must keep building the feature branch, `feat/all-managers`, which is kept up-to-date with the `dev` branch.
 
 ### Branches
 
@@ -66,11 +71,6 @@ The graphic below shows the `main` and `dev` branches along with some feature br
 > ![Active branches for LoopWorkspace](img/loop-development-branches.png ){width="600"}
 {align="center"}
 
-
-??? tip "Updates in Progress (Click to open/close)"
-    * There are feature branches for items like new pumps and new CGMs:
-        * The feature branches typically are kept up to date with the `dev` branch
-
 ### Table of Active Branches
 
 The table below lists active branches. 
@@ -80,30 +80,31 @@ The table below lists active branches.
 
 | <div style="width:140px"> branch | version # | <div style="width:140px">last updated | comments |
 |:--|:--|:--|:--|
-| `main` | 3.14.13 | 13 Nov 2026 | [released code](releases.md#v31413-highlights){: target="_blank" } |
-| `dev` | 3.14.13 | expect `next-dev` to be merged here soon | [Status for `dev` Branch](#status-for-dev-branch) |
+| `main` | 3.14.15 | 05 Dec 2026 | [released code](releases.md#v31415-highlights){: target="_blank" }<br>Includes Dana support, see [Dana Pump](../pumps/dana.md){: target="_blank" } |
+| `dev` | 3.14.14 | 03 Dec 2026 | Matches the v3.14.14 release<br>Expect `next-dev` to be merged here soon<br>[Status for `dev` Branch](#status-for-dev-branch) |
 | `next-dev` | 3.15.2 | subject to rapid change | [Status for `next-dev` Branch](#status-for-next-dev-branch)|
-| `feat/all-managers` | 3.14.13 | 13 Nov 2026| This branch matches latest updates for dev<br>It also provides `DanaKit @ b494109` support<br>**Please read** [Status for Dana Support](#status-for-dana-support)<br>**Please read** [Feature Branch: feat/all-managers](#feature-branch-featall-managers) |
-| `feat/tandem-closed-beta-next-dev` | 3.15.2 | subject to rapid change<br>must be invited<br>to build this branch | Expert testers may [join the closed beta](https://loop.zulipchat.com/#narrow/channel/144182-development/topic/Tandem.20Mobi.20-.20Closed.20Beta.20Testing/with/629511497)<br>Must have a Tandem Mobi to apply<br>**Please read** [Tandem Closed Beta Moved to `next-dev`](#tandem-closed-beta-moved-to-next-dev) |
-| `feat/tandem-closed-beta` | 3.14.11 | 01 Nov 2026<br>**no longer updated** | Replaced by `feat/tandem-closed-beta-next-dev`<br>**Please read** [Tandem Closed Beta Moved to `next-dev`](#tandem-closed-beta-moved-to-next-dev) |
+| `feat/all-managers` | 3.14.15 | 05 Dec 2026| Same as the v3.14.15 release, which now includes Dana support<br>Dana users can switch to `main`, see [Feature Branch: feat/all-managers](#feature-branch-featall-managers) |
+| `feat/tandem-next-dev` | 3.15.2 | subject to rapid change | Tandem Mobi open beta<br>Must have a Tandem Mobi<br>Follow the [Tandem Mobi Open Beta topic](https://loop.zulipchat.com/#narrow/channel/144182-development/topic/Tandem.20Mobi.20Open.20Beta/with/640908737)<br>**Please read** [Tandem Mobi Open Beta](#tandem-mobi-open-beta) |
+
+#### Tandem Mobi Open Beta
+
+Tandem Mobi support is in open beta in the `feat/tandem-next-dev` branch.
+
+* Add the `feat/tandem-next-dev` branch to your fork and build it; see [How to Build Feature Branches](#how-to-build-feature-branches)
+* Read [Status for `next-dev` Branch](#status-for-next-dev-branch) before you build: `next-dev` is *Loop* 4 development code with changes beyond Tandem support
+* Follow the [Tandem Mobi Open Beta topic](https://loop.zulipchat.com/#narrow/channel/144182-development/topic/Tandem.20Mobi.20Open.20Beta/with/640908737) on zulipchat for updates
+* To add the pump, see [Tandem Mobi Setup](../setup/add-pump.md#tandem-mobi-setup)
 
 #### Tandem Closed Beta Moved to `next-dev`
 
 !!! warning "Tandem Closed Beta Testers: Switch Branches"
-    Closed Beta testing for the Tandem Mobi has moved to a `next-dev` version of *Loop*.
-
-    | | Old branch | New branch |
-    |:--|:--|:--|
-    | Branch name | `feat/tandem-closed-beta` | `feat/tandem-closed-beta-next-dev` |
-    | Based on | `dev` | `next-dev` |
-    | Version | 3.14.11 | 3.15.2 |
-    | Status | **no longer updated**<br>last update 01 Nov 2026 | subject to frequent updates |
+    The Tandem Mobi closed beta is now an open beta in the `feat/tandem-next-dev` branch of *Loop*.
 
     What to do:
 
-    * Add the `feat/tandem-closed-beta-next-dev` branch to your fork and build it; see [How to Build Feature Branches](#how-to-build-feature-branches)
-    * Read [Status for `next-dev` Branch](#status-for-next-dev-branch) before you build: `next-dev` is *Loop* 4 development code with changes beyond Tandem support
-    * Follow the [Tandem closed beta channel](https://loop.zulipchat.com/#narrow/channel/144182-development/topic/Tandem.20Mobi.20-.20Closed.20Beta.20Testing/with/629511497) on zulipchat for updates
+    * Add the `feat/tandem-next-dev` branch to your fork and build it; see [How to Build Feature Branches](#how-to-build-feature-branches)
+    * Read [Tandem Mobi Open Beta](#tandem-mobi-open-beta) for details
+    * Follow the [Tandem Mobi Open Beta topic](https://loop.zulipchat.com/#narrow/channel/144182-development/topic/Tandem.20Mobi.20Open.20Beta/with/640908737) on zulipchat for updates
 
 ??? question "What is SHA? (Click to Open/Close)"
     SHA-1 means Secure Hash Algorithm 1. This is used to generate an alphanumeric code to identify which version of a repository is used. 
@@ -147,20 +148,21 @@ This section provides an overview of changes since the last release, if any, but
 
 ### Status for `next-dev` Branch
 
-The document linked below provides an overview of updates brought from Tidepool *Loop* to "DIY *Loop*", as found in next-dev.
+The `next-dev` branch brings in updates from the open-source part of *Tidepool Loop* 2.0, along with features added by the *Loop* community. The document linked below gives an overview of what is new.
 
 * [*Loop* DIY: What's new](https://github.com/LoopKit/LoopWorkspace/blob/next-dev/docs/loop-diy-whats-new.md)
 
 The document linked above does not include more recent updates which you find discussed in zulipchat and highlighted below. But the document does provides a solid basis for understanding the new features.
 
-!!! warning "Backward Compatibility is Limited"
-    Once you build `next-dev` on your personal phone, you may run into issues trying to return to released code at this time.
+!!! tip "Returning to Released Code"
+    You can go back from `next-dev` to `main` or `dev` by building over your existing app. You do not need to delete the app.
 
-    * If you return after a short time on `next-dev`, your database will probably be maintained (but this is a compatibility feature that has not been tested)
-    * Many people who return are annoyed by spurious warning messages where the alerts from `next-dev` are different and might not be cleared
-        * It is recommended that if you do decide to return to `main` or `dev` after testing `next-dev` on your personal phone, that you be prepared to delete the app and rebuild, which means you lose connection to your existing Omnipod Pod or Medtrum Patch
-        * You will also need to enter all your settings and your CGM / Pump information
-        * Some, but not all, of your configuration can be downloaded from Nightscout if you use Nightscout
+    * Your pump connection is kept, including your current Omnipod Pod or Medtrum Patch
+        * Exception: Tandem Mobi is only supported in the `feat/tandem-next-dev` branch; if you build any other branch, *Loop* cannot control your Mobi pump
+    * Your glucose, carbs, insulin and dosing history are kept
+        * Only details added by `next-dev`, such as when each reading was received, are dropped
+    * Build v3.14.12 or newer so the settings saved by `next-dev`, including presets, are read correctly
+    * For details, see [LoopWorkspace PR 565](https://github.com/LoopKit/LoopWorkspace/pull/565)
 
 This is the open PR for `next-dev`: [PR 454](https://github.com/LoopKit/LoopWorkspace/pull/454)
 
@@ -177,29 +179,18 @@ The `next-dev` branch will eventually be released as *Loop* version 4. The prese
 
     In particular - tricks like changing the insulin needs factor of a currently running override, no longer work and should be forgotten.
 
-### Status for Open Beta for Omnipod 5
-
-The Open-Beta is completed for Omnipod 5. Support is found in the released version of the *Loop* app. Please switch your build to the Loop `main` branch. There is no need for a development branch to get Omnipod 5 support.
-
-#### Please Update for Omnipod 5 Support
-
-!!! warning "Earlier development code required a CGM with a heartbeat"
-    * If you were an early adopter and built one of the early development branches, that required a CGM with a heartbeat
-    * If your *Loop* app version is v3.14.3, the app will not wake up when your phone is locked using Omnipod 5
-    * This constraint was relaxed in v3.14.8, but please update to the latest released version for other improvements
-
-Support for Omnipod 5 is available in the released version.
-
-If you have any trouble with Omnipod 5, or any of the Omnipod Types, report them at your favorite help site, [How to Find Help](../intro/loopdocs-how-to.md#how-to-find-help){: target="_blank" }.
-
 ### Status for Pod Keep Alive Support
 
-!!! important "Omnipod Users: Update to v3.14.13"
-    There were important fixes to Bluetooth connection timing in v3.14.11, and more fixes in v3.14.12. The v3.14.13 release keeps all the Omnipod fixes from v3.14.12.
+!!! important "Omnipod Users: Update to v3.14.15"
+    There were important fixes to Bluetooth connection timing in v3.14.11, and more fixes in v3.14.12. The v3.14.13, v3.14.14 and v3.14.15 releases keep all the Omnipod fixes from v3.14.12.
+
+    * The release of v3.14.14 lets Pod setup recover after lost communication without sending the prime again, which could deliver an extra 2.6 U and fault the Pod
 
     * The release of v3.14.12 fixed a crash when an old Pod connection finished after a new one had taken over, and counts only the delivered insulin when a Pod faults partway through a bolus
     * The release of v3.14.12 also included a G7 change to fix multi-hour background gaps for Dexcom G7 users that became visible after the Pod Keep Alive change in v3.14.9
         * That G7 change caused missed readings for some users who also run the Dexcom app, so it was reverted in v3.14.13; G7 reconnects behave as they did in v3.14.11
+        * Improved G7 reconnects were added back in v3.14.14, with the delay only after a reading
+        * Some phones still missed readings, so v3.14.15 removed that delay; G7 reconnects again behave as they did in v3.14.13
     * The release of v3.14.11 fixed an issue for iPhone 16/17e users of Atlas (InPlay) Pods and fixed an excessive delay before offering to discard a Pod that cannot be deactivated and improved fidelity of acknowledging alerts on Pods
     * The combination of Eversense CGM (which wakes up the app every minute even while locked) and Omnipod Pods revealed an issue in v3.14.8 that is fixed in v3.14.11
         * In v3.14.8, the When Open would keep working while the phone was locked when the app woke up from the Eversense Bluetooth signal, even those the app was in the background
@@ -208,10 +199,10 @@ If you have any trouble with Omnipod 5, or any of the Omnipod Types, report them
         * There were several issues in v3.14.8 that kept the Eversense CGM working through a variety of responses that previously caused glucose data to stop being provided
         * Eversense users need to update to v3.14.11 to enable newer Transmitters to connect properly
 
-!!! tip "Update to v3.14.13 for iPhone 16/17e with Atlas DASH Pods"
+!!! tip "Update to v3.14.14 for iPhone 16/17e with Atlas DASH Pods"
     If your phone model is a 16 or 17e and you use Atlas DASH Pods:
 
-    * Update to v3.14.13 or later for faster connection speed
+    * Update to v3.14.14 or later for faster connection speed
         * Note that while the Pod Keep Alive selection can still be modified, you should be able to leave it at the default value of When Open
         * This works for all iPhone and BLE Pod models
 
@@ -234,84 +225,28 @@ Eversense support was added to the released code, `main`, v3.14.2 or later.
 
 ### Status for Dana Support
 
-For Dana support, you must build a new feature branch, `feat/all-managers`.
+Dana support was added to the released code, `main`, v3.14.15 or later.
 
-!!! important "Build v3.14.13"
-    The latest feat/all-managers matches the v3.14.13 release and includes its fixes, along with earlier fixes for connectivity.
+* If you were building the `feat/all-managers` branch for Dana, switch to `main`; your pump connection is kept
+* For how the pump behaves during a bolus, see [Dana Pump Behavior During a Bolus](../pumps/dana.md#dana-pump-behavior-during-a-bolus){: target="_blank" }
 
-    * If your build does not say v3.14.13, please rebuild
-    * See [v3.14.13 Highlights](releases.md#v31413-highlights){: target="_blank" } and [v3.14.12 Highlights](releases.md#v31412-highlights){: target="_blank" } for what is included
-    * The earlier v3.14.7 version of feat/all-managers did not show the bolus progress display - that is fixed now
+#### Recent Fixes for Dana
 
-* Build instructions are found here: [How to Build Feature Branches](#how-to-build-feature-branches).
-* See [Feature Branch: feat/all-managers](#feature-branch-featall-managers) for more information about the branch. 
-* Keep reading here for Dana specific status.
+These fixes were added to Dana in the `feat/all-managers` branch and are included in the v3.14.15 release.
 
-
-!!! important "New Managers"
-    The `feat/all-managers` branch is used to add new Pump Managers and CGM Managers which may have known or unknown bugs. Once the managers are deemed reliable, they are added to the `dev` branch and subsequently released.
-    
-    Please only use a feature branch if you are prepared to follow along in zulipchat and are willing to help test and resolve issues. This is critical when using new pump managers.
-
-    * Please ensure you have the latest version of a given branch by synching before you build:
-        * Browser Build: be sure you select `feat/all-managers` branch
-            * The Build Loop action automatically syncs your fork when building
-            * Be sure to install the resultant build from *TestFlight* onto your phone
-        * Mac-Xcode: you can update your clone or download a fresh copy
-            * if updating your clone, be sure to type `git pull --recurse` in your `LoopWorkspace` folder to include updates to all submodules
-            * See [Mac-Xcode Build](#mac-xcode-build) for fresh download instructions
-
-!!! important "Bluetooth Connection Issues for Dana and Medtrum"
-    Both the Dana and Medtrum pumps are designed to stay in continuous Bluetooth commnication with the pump controller. This is quite different from the older Pod and Medtronic pumps.
-    
-    The behavior of your OS-AID system needs to properly handle bolus and temp basal rate events in progress if that communication is interrupted.  This can happen if someone walks away from their phone during a bolus or while a temp basal rate is in progress.
-
-    These issues were fixed in MedtrumKit and the lessons learned will be applied to DanaKit.
-
-    There are known issues for DanaKit, which is why that pump manager is not yet in the `dev` branch
-
-    Please read the rest of this section to learn about how this might affect an older or current version of your OS-AID app.
-
-#### Open Issue for DanaKit
-
-!!! bug "DanaKit Bluetooth Comms Loss Not Fixed"
-
-    #### DanaKit - Issue is still open
-
-    The Medtrum Issue report led to testing for DanaKit. The bolus issue has a slightly different error signature. This two issues are still open, so Dana users need to be aware of them.
-
-    [DanaKit Issue 36](https://github.com/bastiaanv/DanaKit/issues/36) reported that DanaKit did not properly handle a Temp Basal Rate (TBR) event if BLE comms was lost at the time the TBR completed.
-
-    [DanaKit Issue 34](https://github.com/bastiaanv/DanaKit/issues/34)
-
-    * When Bluetooth communication is interrupted during a bolus, the pump manager reports the bolus as finalized even if it is still being delivered
-    * If this happens, you cannot cancel from the app
-    * The OS-AID treats that bolus as finalized as soon as communication is lost
-
-    This is less serious of a problem because the reported IOB matches what the pump was told to deliver. But of course, it will be fixed.
-
-#### Issue Fixed Earlier
-
-!!! success "Temp Basal Accounting Corrected"
-    The accounting used by Loop requires specific feedback from the Pump Managers. This important information was not initially added to the Dana or Medtrum pump managers. Those both were developed first for Trio which uses a different algorithm and accounts for insulin dosing differently.
-
-    This oversight is fixed for both Dana and Medtrum.
-
-    * Medtrum was fixed on 17 Feb 2026
-    * Dana was fixed on 26 Feb 2026
-
-    If you were using Loop with one of these pumps before those dates, be aware that when you update your build, your settings may need to be adjusted.
-
-    * For more information see the closed MedtrumKit Issue: [Loop and Medtrum Pump Manager: Basal Delivery Accounting is Not Correct](https://github.com/jbr7rr/MedtrumKit/issues/77#issuecomment-3915865502)
-    * For more information see the closed DanaKit Issue: [Loop and DanaKit: Observe Pump Event Details in Loop](https://github.com/bastiaanv/DanaKit/issues/32#issuecomment-3937294107)
+* **Pump status no longer stale**: the *Loop* app sometimes could not save the Dana pump's state, so after a restart it could show old pump status, such as a suspended pump as not suspended ([DanaKit PR 72](https://github.com/bastiaanv/DanaKit/pull/72){: target="_blank" }, fixes [Issue 70](https://github.com/bastiaanv/DanaKit/issues/70){: target="_blank" })
+* **No crash during bolus progress**: the *Loop* app could crash shortly after a bolus started while the bolus progress display was on screen ([DanaKit PR 73](https://github.com/bastiaanv/DanaKit/pull/73){: target="_blank" })
+* **Bolus and basal amounts sent exactly**: some amounts were sent to the pump 0.01 U low, for example a 1.15 U bolus was delivered as 1.14 U ([DanaKit PR 74](https://github.com/bastiaanv/DanaKit/pull/74){: target="_blank" })
+* **Disconnect alert**: the "Pump is disconnected" alert is now cleared correctly when the pump reconnects (PR 74)
+* **Overlapping Bluetooth requests**: a second request while one is in progress no longer overwrites the first one's response (PR 74)
 
 - - -
 
 ### Feature Branch: feat/all-managers
 
-The `feat/all-managers` branch replaces several retired feature branches. If you need a feature branch for a Dana pump - you need to build this branch. Be sure to review the [Status For Dana Support](#status-for-dana-support) section.
+The `feat/all-managers` branch was used to test new pump and CGM managers before they were released. Medtrum and Eversense were released in v3.14.2, and Dana in v3.14.15.
 
-If you previously used a feature branch for Medtrum or Eversense support, you can switch to the `main` branch, with updates coming in to the `dev` branch.
+If you build `feat/all-managers`, switch to the `main` branch. You can build `main` over your existing app; your pump and CGM connections are kept.
 
 ## OmnipodKit Information
 
@@ -321,17 +256,17 @@ When you build the `main` or `dev` (v3.14.2 or newer) branch or `next-dev` (v3.1
 * Some new labels
 * Some reworked sub-menus with added information or features
 * Omnipod 5 Support provided along with Classic and DASH support
-    * Released version v3.14.7 or newer (please build the latest v3.14.13 for important updates)
+    * Released version v3.14.7 or newer (please build the latest v3.14.15 for important updates)
     * Starting with development versions v3.14.3
 
-!!! warning "Update to v3.14.13 or later"
-    The Pod Keep Alive feature was rewritten with various improvements and bug fixes implemented over the last few versions. Please update to v3.14.13 as soon as possible. 
+!!! warning "Update to v3.14.14 or later"
+    The Pod Keep Alive feature was rewritten with various improvements and bug fixes implemented over the last few versions. Please update to v3.14.15 as soon as possible. 
     
     Even if you do not use an iPhone 16/17e model with Atlas DASH Pods, it is still worth updating.
 
-    For those who do use an iPhone 16/17e model with Atlas DASH Pods, you will get better performance with v3.14.13 and should leave the Pod Keep Alive setting at the default value of "When Open".
+    For those who do use an iPhone 16/17e model with Atlas DASH Pods, you will get better performance with v3.14.14 and should leave the Pod Keep Alive setting at the default value of "When Open".
 
-One of the biggest things is that you can [Switch Pod Type](../loop-3/omnipod.md#switch-pod-type){: target="_blank" } between Pods without deleting the pump manager. That means all your configuration choices for desired notifications and type of Insulin are maintained when you change Pod Type. With the `main` (v3.14.2) branch, only Eros and DASH are supported. With the `dev` (3.14.3 or newer) or `next-dev` ( 3.15.0 and newer) branches, Eros, DASH and Omnipod 5 are all supported.
+One of the biggest things is that you can [Switch Pod Type](../pumps/omnipod.md#switch-pod-type){: target="_blank" } between Pods without deleting the pump manager. That means all your configuration choices for desired notifications and type of Insulin are maintained when you change Pod Type. With the `main` (v3.14.2) branch, only Eros and DASH are supported. With the `dev` (3.14.3 or newer) or `next-dev` ( 3.15.0 and newer) branches, Eros, DASH and Omnipod 5 are all supported.
 
 !!! question "Why OmnipodKit?"
     When the initial work to add DASH to the supported pumps was started in 2021, a completely separate pump submodule was created distinct from the Classic (Eros) pump submodule. In other words, OmniBLE handled DASH and OmniKit handled Eros.
@@ -346,7 +281,31 @@ One of the biggest things is that you can [Switch Pod Type](../loop-3/omnipod.md
 
 - - -
 
-## Older updates
+## Update History
+
+### Detailed updates from v3.14.14 to v3.14.15
+
+This release was made directly to `main` with [LoopWorkspace PR 607](https://github.com/LoopKit/LoopWorkspace/pull/607).
+
+| Date | # of commits | Summary |
+|:--|:-:|:--|
+| 04 Dec 2026 | 2 | Update G7SensorKit to `c2d3c0a`: rescan after a 2-second wait instead of a start-delay reconnect ([G7SensorKit PR 148](https://github.com/LoopKit/G7SensorKit/pull/148))<br>Bump version to 3.14.15 |
+| 05 Dec 2026 | 1 | Add the DanaKit submodule to add Dana support (same content as `feat/all-managers`)<br>DanaKit on `loop-3-dev` includes: save pump state when a dose has no insulin type, fix a crash during bolus progress, send exact bolus and basal amounts, clear disconnect alerts on reconnect, handle overlapping connection requests ([DanaKit PR 72](https://github.com/bastiaanv/DanaKit/pull/72), [PR 73](https://github.com/bastiaanv/DanaKit/pull/73), [PR 74](https://github.com/bastiaanv/DanaKit/pull/74))<br>Update Scripts: add DanaKit to the translation and fork scripts |
+
+The `dev` branch has not yet been brought into alignment with `main`.
+
+### Detailed updates from v3.14.13 to v3.14.14
+
+This was a hotfix release made directly to `main` with [LoopWorkspace PR 600](https://github.com/LoopKit/LoopWorkspace/pull/600).
+
+| Date | # of commits | Summary |
+|:--|:-:|:--|
+| 29 Nov 2026 | 7 | Update G7SensorKit to `305a891`: control responses before authentication, read every backfill record ([G7SensorKit PR 121](https://github.com/LoopKit/G7SensorKit/pull/121), [PR 122](https://github.com/LoopKit/G7SensorKit/pull/122))<br>Update TrueTime.swift to `a9fee6a`: NTP round-trip timeout, crash fix, iOS 15.0 deployment target ([TrueTime PR 5](https://github.com/LoopKit/TrueTime.swift/pull/5), [PR 6](https://github.com/LoopKit/TrueTime.swift/pull/6), [PR 4](https://github.com/LoopKit/TrueTime.swift/pull/4))<br>Update MedtrumKit to `a191a1f`: connect rework, suspended status, dose floor, base serial QR scan ([MedtrumKit PR 206](https://github.com/jbr7rr/MedtrumKit/pull/206), [PR 220](https://github.com/jbr7rr/MedtrumKit/pull/220), [PR 222](https://github.com/jbr7rr/MedtrumKit/pull/222), [PR 223](https://github.com/jbr7rr/MedtrumKit/pull/223))<br>Bump version to 3.14.14<br>Update OmnipodKit to `4f59a04`: test only ([OmnipodKit PR 227](https://github.com/loopandlearn/OmnipodKit/pull/227))<br>Update LibreTransmitter to `23df4dd`: Libre 2 EU pairing for 303 serials ([LibreTransmitter PR 68](https://github.com/LoopKit/LibreTransmitter/pull/68))<br>Update EversenseKit to `7b9a571`: report the actual alarm instead of weekly calibration ([EversenseKit PR 72](https://github.com/bastiaanv/EversenseKit/pull/72)) |
+| 30 Nov 2026 | 1 | Update OmnipodKit to `f586724`: Pod setup recovery after lost communication, O5 reset fault decoding ([OmnipodKit PR 231](https://github.com/loopandlearn/OmnipodKit/pull/231), [PR 229](https://github.com/loopandlearn/OmnipodKit/pull/229)) |
+| 01 Dec 2026 | 5 | Update CGMBLEKit to `fadca5c`: "Temporary sensor issue" for calibration state 18 ([CGMBLEKit PR 229](https://github.com/LoopKit/CGMBLEKit/pull/229))<br>Update G7SensorKit to `bc547f3`: G7 reconnect fixes from `next-dev` ([G7SensorKit PR 143](https://github.com/LoopKit/G7SensorKit/pull/143))<br>Update MedtrumKit to `558dd81`: keep a delivered bolus when a second one is sent ([MedtrumKit PR 221](https://github.com/jbr7rr/MedtrumKit/pull/221))<br>Update MinimedKit to `2187ed2`: read the RileyLink battery level on every refresh ([MinimedKit PR 42](https://github.com/LoopKit/MinimedKit/pull/42))<br>Update translations for LoopSupport, MedtrumKit and OmnipodKit ([LoopSupport PR 51](https://github.com/LoopKit/LoopSupport/pull/51), [MedtrumKit PR 228](https://github.com/jbr7rr/MedtrumKit/pull/228), [OmnipodKit PR 233](https://github.com/loopandlearn/OmnipodKit/pull/233)) |
+| 03 Dec 2026 | 1 | Update G7SensorKit to `eead4fe`: stop identify links from making iOS pair with a new sensor ([G7SensorKit PR 146](https://github.com/LoopKit/G7SensorKit/pull/146)) |
+
+[LoopWorkspace PR 606](https://github.com/LoopKit/LoopWorkspace/pull/606) brought the `dev` branch into alignment with `main` at v3.14.14 on 03 Dec 2026.
 
 ### Detailed updates from v3.14.12 to v3.14.13
 
@@ -459,62 +418,6 @@ The updates developed in the `dev` branch before the release of v3.10.0:
 *   [Update dev to 3.9.5](https://github.com/LoopKit/LoopWorkspace/pull/394)
 *   [Update dev to 3.9.4](https://github.com/LoopKit/LoopWorkspace/pull/367)
 *   [Update dev to 3.9.3](https://github.com/LoopKit/LoopWorkspace/pull/358)
-
-
-### Updates from v3.6 to v3.8
-
-The updates developed in the `dev` branch before the release of v3.8.0, are provided in reverse chronological order.
-
-#### v3.7.7
-
-The changes are to maintenance scripts and to translations with no change to the function of the code:
-
-* There are some updates to translated strings that people who use Loop in other languages may notice
-    * The DanaKit pump translations now work
-    * Parts of the Favorite Foods sections are now translated
-    * Many common keys used in more than one submodule are linked so they only need to be translated one time to appear in the app
-* With v3.6.2, the method to Add Identifiers when using Browser Build for the *Loop* app changed. 
-    * The new method requires the time-sensitive capability be added manually
-    * This change was captured in LoopDocs but not in testflight.md
-    * The instructions found in testflight.md were updated
-* For developers who might want to know, this update included
-    * conversion to use String Catalogs for localization in the submodules with associated tweaks to Xcode configuration
-    * updates to the CircleCI configurations
-
-#### v3.7.6
-
-* Updated some localization (strings translated to different languages)
-    * Added scripts to make localization more streamlined
-* Cleaned up some code
-    * Fixed a bolus problem with iOS 26
-    * Discarded some unneeded files
-    * Updated to Xcode 16.4 for browser build and CircleCI quality testing
-
-#### v3.7.5
-
-* Added support for Dana-i and DanaRS-v3 pump models
-
-#### v3.7.0 through v3.7.4
-
-* `dev` v3.7.x was same as [`main` v3.6.x](releases.md#loop-v364).
-
-### Updates from v3.4 to v3.6
-
-All updates are reported in [`Loop 3.6.0`](releases.md#loop-v360){: target="_blank" }
-
-Check [Version History](releases.md#loop-3-version-history) for minor updates found in 3.6.x.
-
-### Updates from v3.2 to v3.4
-
-Features new with v3.4, originally in the Updates in `dev` section before the release, have been inserted into the appropriate part of the *LoopDocs* website (indicated by the up-right arrow after the link). The links below are left to assist people in finding the features.
-
-* [Support for Libre Sensors](../loop-3/add-cgm.md#libre){: target="_blank" }
-* [Pump or CGM Simulator on Phone](simulator.md#pump-or-cgm-simulator-on-phone){: target="_blank" }
-* [Algorithm Experiments](../loop-3/settings.md#algorithm-experiments){: target="_blank" }
-    * [<span translate="no">Glucose Based Partial Application</span> Factor](../loop-3/features.md#glucose-based-partial-application-gbpa){: target="_blank" }
-    * [<span translate="no">Integral Retrospective Correction</span>](../loop-3/features.md#integral-retrospective-correction-irc){: target="_blank" }
-* [Favorite Foods](../loop-3/settings.md#favorite-foods){: target="_blank" }
-* [<span translate="no">TestFlight Expiration Warning</span>](../operation/features/notifications.md#loop-app-expiration-notification){: target="_blank" }
 
 - - -
 

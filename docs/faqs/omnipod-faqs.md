@@ -51,17 +51,18 @@ OmnipodKit provides support for Classic, DASH and Omnipod 5 Pods
 
 For details about the different Bluetooth connection methods nicknamed *keep-connected*, *ble-heartbeat* and *eager-connect*, please read [OS-AID Omnipod History](#os-aid-omnipod-history). 
 
-The table below references which *Loop* version is associated with which Bluetooth connection method in OmnpodKit. The released *Loop* version, v3.14.11, is recommended for the general user. Please update as soon as possible. The development branches are suitable only for expert testers.
+The table below references which *Loop* version is associated with which Bluetooth connection method in OmnpodKit. The released *Loop* version, v3.14.15, is recommended for the general user. Please update as soon as possible. The development branches are suitable only for expert testers.
 
 | Loop Version | Branch | OmnipodKit BLE Method<br>- status | Supports |
 |:--|:--|:--|:--|
-| v3.14.11 | `main`<br>- current release | *eager-connect*<br>- multiple fixes<br>- iPhone 16/17e connect delay improved & frequency of 203 reduced | Classic, DASH, Omnipod 5 |
+| v3.14.15<br>v3.14.14 | `main`<br>- current release | *eager-connect*<br>- multiple fixes<br>- iPhone 16/17e connect delay improved & frequency of 203 reduced<br>- Pod setup recovers after lost communication | Classic, DASH, Omnipod 5 |
 | v3.15.2 | `next-dev` | *eager-connect*<br>- iPhone 16/17e connect delay improved & frequency of 203 reduced | Classic, DASH, Omnipod 5 |
+| v3.14.13<br>v3.14.12<br>v3.14.11 | - previous releases | *eager-connect*<br>- multiple fixes<br>- iPhone 16/17e connect delay improved & frequency of 203 reduced | Classic, DASH, Omnipod 5 |
 | v3.14.9<br>v3.14.8 | - previous releases| *eager-connect*<br>- iPhone 16/17e connect delay improved but frequency of 203 increased compared to v3.14.7<br>- very slow to offer to Discard pod<br>- issues fixed with v3.14.11, please update | Classic, DASH, Omnipod 5 |
 | v3.14.7 | - previous release| *ble-heartbeat*<br>- iPhone 16/17e + Atlas DASH needs Pod Keep Alive | Classic, DASH, Omnipod 5 |
 | v3.14.2 | - older release | *keep-connected*<br>- increased 203 faults with Atlas DASH<br>- iPhone 16/17e + Atlas DASH needs Pod Keep Alive | Classic, DASH |
 
-Versions before Loop v3.14.2 used the older repositories of OmniKit or OmniBLE, which are no longer included in the *Loop* app. The Bluetooth communications used the *keep-connected* method and was subject to increased 203 faults with Atlas DASH for all phone models. The combination of iPhone 16/17e with Atlas DASH required use of [Pod Keep Alive](../loop-3/omnipod.md#pod-keep-alive-feature){: target="_blank" }. 
+Versions before Loop v3.14.2 used the older repositories of OmniKit or OmniBLE, which are no longer included in the *Loop* app. The Bluetooth communications used the *keep-connected* method and was subject to increased 203 faults with Atlas DASH for all phone models. The combination of iPhone 16/17e with Atlas DASH required use of [Pod Keep Alive](../pumps/omnipod.md#pod-keep-alive-feature){: target="_blank" }. 
 
 #### OmnipodKit Branches
 
@@ -86,6 +87,12 @@ Recent changes to OmnipodKit `dev`. Please do not use OmnipodKit `main` branch.
     * Fixed a bug where an acknowledgement for an alert got lost, this fix means your Pod won't keep beeping from an alert
     * Fixed a bug where it took a long time to offer to Discard a Pod the phone cannot reach, now it is 20 sec for most and less than a minute for iPhone 16/17e with Atlas Pods
     * Pod Keep Alive was simplified and language updated
+* associated with v3.14.12
+    * Fixed a crash that could happen when an old Pod connection finished after a new one had taken over
+    * When a Pod faults partway through a bolus, only the insulin that was delivered counts toward insulin on board
+* associated with v3.14.14
+    * Pod setup recovers after lost communication: once the Pod has moved past priming, the prime is not sent again ([OmnipodKit PR 231](https://github.com/loopandlearn/OmnipodKit/pull/231))
+    * Omnipod 5: for some reset Pod faults, the Pod details show "Bolus Not Delivered" as 0 U instead of a false 51.15 U; insulin on board was already correct ([OmnipodKit PR 229](https://github.com/loopandlearn/OmnipodKit/pull/229))
 
 * be sure to check [GitHub](https://github.com/loopandlearn/OmnipodKit/branches)
 
@@ -123,10 +130,10 @@ This step requires **internet access**. After this step is done, you can pair an
 
 **First Omnipod 5 Pod Only**
 
-When you deactivate a Pod, you can cancel out of the Pair Pod screen, scroll to the bottom and choose to [Switch Pod Type](../loop-3/omnipod.md#switch-pod-type){: target="_blank" } and choose Omnipod 5. As soon as you confirm Omnipod 5 as your selection, you are automatically routed to a service that provides you with the certificate you need. You will see several progress screens finishing in this final screen.
+When you deactivate a Pod, you can cancel out of the Pair Pod screen, scroll to the bottom and choose to [Switch Pod Type](../pumps/omnipod.md#switch-pod-type){: target="_blank" } and choose Omnipod 5. As soon as you confirm Omnipod 5 as your selection, you are automatically routed to a service that provides you with the certificate you need. You will see several progress screens finishing in this final screen.
 
 
-![sucess screen after downloading an Omnipod 5 certificate](../loop-3/img/omnipod-5-setup-success.png){width="300"}
+![sucess screen after downloading an Omnipod 5 certificate](../setup/img/omnipod-5-setup-success.png){width="300"}
 {align="center"}
 
 At this point, you can tap Continue and will be taken to the Pair Pod screen. It is now safe to fill your Omnipod 5 Pod with insulin and pair it.
@@ -168,7 +175,7 @@ You may find the Omnipod 5 a little slower when pairing than the DASH because of
 With the new connect-on-demand code, *ble-heartbeat*, you may see delays for the app to connect to the pod when you unlock the phone for a manual action. This should take less than 5 seconds to resolve and is normal. Do not report this as an issue.  The *eager-connect* method, still under development, will shorten this delay.
 
 * connect-on-demand means the Pod wakes up at 5 minute intervals for automatic control or when you open the app for manual control
-* the *ble-heartbeat* version does not improve connection time for iPhone 16/17e so you will still need to use [Pod Keep Alive](../loop-3/omnipod.md#pod-keep-alive-feature){: target="_blank" } for those phones
+* the *ble-heartbeat* version does not improve connection time for iPhone 16/17e so you will still need to use [Pod Keep Alive](../pumps/omnipod.md#pod-keep-alive-feature){: target="_blank" } for those phones
 
 - - -
 
@@ -196,7 +203,7 @@ People who have boxes that fail early find most Pods in that box fail early.
 * The 016 fault also exhibits an increased frequency and this one happens early in Pod life
 * You may be able to get Insulet to replace these, but there is no guarantee
 
-We have looked at the analytics reported from Loop users who [share their data](../loop-3/onboarding.md#usage-data-sharing){: target="_blank" }. The increase in fault rate appears to go along with the increased use of Atlas Pods. Reports from users that their Pods failed early started in November/December of 2025 and continues to increase through at least May 2026. Note that 203 and 016 faults have been around for a long time. The increased fault rate (almost 20 times more likely for 203 and 4 times more likely for 016) is associated with the Atlas DASH Pods which use a different internal card with different firmware.
+We have looked at the analytics reported from Loop users who [share their data](../setup/onboarding.md#usage-data-sharing){: target="_blank" }. The increase in fault rate appears to go along with the increased use of Atlas Pods. Reports from users that their Pods failed early started in November/December of 2025 and continues to increase through at least May 2026. Note that 203 and 016 faults have been around for a long time. The increased fault rate (almost 20 times more likely for 203 and 4 times more likely for 016) is associated with the Atlas DASH Pods which use a different internal card with different firmware.
 
 ### Keep Alive: Atlas or InPlay DASH Pods
 
@@ -242,14 +249,6 @@ For older code, v3.14.7 and earlier:
 
 - - -
 
-## What about *Tidepool Loop*?
-
-*Tidepool Loop* was approved by the FDA in Jan 2023. In 2025, the [Sequel twiist pump](https://www.twiist.com/) became available with *Tidepool Loop*. Check their site to see if it available in your area.
-
-There is no arrangement for using an FDA cleared version of the Loop app with Omnipod. You must still build it yourself to use Omnipod Eros or DASH Pods.
-
-- - -
-
 ## Do I still need a PDM with Omnipod Loop?
 
 You don't need a PDM to use Pods with your OS-AID system but you are likely to need a PDM serial number registered to your Insulet account to get replacements for failed Pods.
@@ -277,7 +276,7 @@ As soon as a bolus is initiated, look at your phone in portrait orientation.  Yo
 
 ### Cancel Temp Basal with the *Loop* app
 
-With *Loop* 3, disabling the setting for Closed-Loop immediately restores the basal rate on the pump to the scheduled basal rate, which effectively cancels the temp basal.
+Disabling the setting for Closed-Loop immediately restores the basal rate on the pump to the scheduled basal rate, which effectively cancels the temp basal.
 
 You can tap on disable Closed-Loop and then immediately tap on enable Closed-Loop if all you want to do is cancel the current temp basal. If you do restore Closed-Loop, then *Loop* will resume automatic insulin delivery adjustments within 5 minutes.
 
@@ -288,7 +287,7 @@ You can tap on disable Closed-Loop and then immediately tap on enable Closed-Loo
 
 ## Can I set my own temp basal on Loop?
 
-With version 3, the *Loop* app provides a [Manual Temp Basal](../loop-3/omnipod.md#manual-temp-basal) feature.
+The *Loop* app provides a [Manual Temp Basal](../pumps/omnipod.md#manual-temp-basal) feature.
 
 - - -
 
@@ -322,7 +321,7 @@ For pod users, your pod will finish any currently running temporary basal rate a
 
 ## Is there an increase in pod failures on Loop?
 
-This section used to be accurate. But there was an issue with some Atlas DASH pods. The statistics indicated a big increase in frequency of faults (Pods starting to scream). This has been resolved with the latest release, so update to v3.14.11 as soon as possible.
+This section used to be accurate. But there was an issue with some Atlas DASH pods. The statistics indicated a big increase in frequency of faults (Pods starting to scream). This was resolved in v3.14.11, so update to the latest release as soon as possible.
 
 See [Increase in DASH Faults](#increase-in-dash-faults).
 

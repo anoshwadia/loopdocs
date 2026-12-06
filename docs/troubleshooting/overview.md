@@ -16,7 +16,7 @@ Loop docs are updated regularly.  If you built your Loop app awhile ago, chances
 
 ### `Issue Report`
 
-Use the [`Issue Report`](../loop-3/settings.md#issue-report){: target="_blank" } command under Loop Settings to generate a Loop Report. This has a lot of detailed information that may help you or a mentor understand your problem.
+Use the [`Issue Report`](../setup/settings.md#issue-report){: target="_blank" } command under Loop Settings to generate a Loop Report. This has a lot of detailed information that may help you or a mentor understand your problem.
 
 The Loop Report (a text file) contains important information about actions and status that can be very useful for troubleshooters...particularly with unexplained behaviors.  The upper right corner of the Loop Report includes a button so that you can email the Loop Report to yourself (or others).
 
@@ -42,3 +42,5 @@ If you can't find any information in LoopDocs, GitHub Issues, Zulipchat, or Face
 When you post, provide a description along with any screenshots of the issue you are having and include the version of Loop you are running and the iOS on your device.  (Tap on Loop-Settings and look at the top of the screen to get the Loop version number).  You don't necessarily have to tag any particular person, the community is fairly active in replying to messages.
 
 **Post in only one place - the same volunteers monitor various sites.**
+
+See [How to Ask for Help](ask-for-help.md) for what to include in your post.

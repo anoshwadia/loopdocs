@@ -4,7 +4,7 @@ Loop provides discrete notifications on the iPhone and Watch which will appear o
 
 ## Loop Alert - Unable to Reach Pump
 
-With Loop 3, there is a new modal alert that halts all Loop activity until pump communication can be restored.
+The *Loop* app has a modal alert that halts all Loop activity until pump communication can be restored.
 
 ![alert that pump communication was lost at a critical time](img/alert-unable-to-reach-pump.svg){width="350"}
 {align="center"}
@@ -42,18 +42,13 @@ The graphic below show an example expiration alert for a *Mac* build:
 ![Notification display when near the Loop App expiration date](img/loop-app-expiration-warning.png){width="350"}
 {align="center"}
 
-> Notification when app expires is available in these versions or newer:
->
-> * Build with *Mac*: version 2.2.5 or newer
-> * Build with Browser: version 3.3 or newer
-
 ### Free (7-day) Loop App Expiration Alert
 
 The expiration notification pattern is the same as for the Paid Loop App. You may want to add an [Expiration Notification Customization](../../version/code-custom-edits.md#expiration-notification-customization) to modify the first appearance and frequency of the notification.
 
 ## Omnipod Beeps
 
-Most pod beep alarms are disabled for a more discrete use of pods than is available with the PDM. Only the following audible acknowledgments or alarms are used. Some can be configured in [Omnipod: Notification Settings](../../loop-3/omnipod.md#notification-settings):
+Most pod beep alarms are disabled for a more discrete use of pods than is available with the PDM. Only the following audible acknowledgments or alarms are used. Some can be configured in [Omnipod: Notification Settings](../../pumps/omnipod.md#notification-settings):
 
 - Pod activated acknowledgment when filling the pod with enough insulin when pairing a new Pod.
 - Pod expiration advisory alarm, which you can configure between 48 and 72 hours (3 days)
@@ -63,7 +58,7 @@ Most pod beep alarms are disabled for a more discrete use of pods than is availa
     * Loop will update the actual delivery amounts based on pod reported information
 - Pod deactivation acknowledgment
 - Pod fault alarm (also called a screamer) when reaching the max life of the Pod: 80 hours (3 days + 8 hours), running out of insulin or a fault/occlusion happens
-    * Screamers are silenced using the [Deactivate Pod](../../loop-3/omnipod.md#deactivate-pod) row on the pod settings page
+    * Screamers are silenced using the [Deactivate Pod](../../pumps/omnipod.md#deactivate-pod) row on the pod settings page
     * The one exception is if communications with the pod is lost and cannot be restored - in that case, you will be offered the chance to discard the pod from Loop but will still want to [Silence the Pod](../../faqs/omnipod-faqs.md#what-do-you-do-to-stop-a-screaming-pod)
 
 ## Notification settings for Loop
@@ -73,12 +68,12 @@ You can customize the way notifications of Loop are behaving in the Settings App
 ![img/iphone-settings-notifications.png](img/iphone-settings-notifications.png){width="250"}
 {align="center"}
 
-Loop 3 Notifications Settings:
+*Loop* Notifications Settings:
 
 ![Loop 3 iPhone Notifications Settings](img/iphone-notifications-loop3.jpeg){width="250"}
 {align="center"}
 
-Mark **Loop 3** notifications as **time-sensitive** and ask for **immediate delivery**:
+Mark **Loop** notifications as **time-sensitive** and ask for **immediate delivery**:
 
 - tick the **`Immediate Delivery`** so that notifications are delivered right away
 - enable the **`TimeSensistive Notifications`** checkbox 
@@ -129,21 +124,16 @@ At 20% and 10% remaining reservoir volume, there is a Low Reservoir notification
 
 <font color ="orange">**Omnipod**</font>  
 Select your desired notification level for low reservoir
-[Omnipod: Notification Settings](../../loop-3/omnipod.md#notification-settings) 
+[Omnipod: Notification Settings](../../pumps/omnipod.md#notification-settings) 
 
 ![img/pod-reservoir-10U.png](img/pod-reservoir-10U.png){width="250"}
 {align="center"}
 
 ## Empty Reservoir
 
-* Loop 2 will notify when the reservoir is empty.
+* The *Loop* app reports No Insulin on the [Heads-Up-Display](../../setup/displays.md#pump-status-icon).
 
-![img/loop-reservoir-empty.png](img/loop-reservoir-empty.png){width="250"}
-{align="center"}
-
-* Loop 3 reports No Insulin on the [Heads-Up-Display](../../loop-3/displays-v3.md#pump-status-icon).
-
-![pump alert - red exclamation point with phrase no insulin](../../loop-3/img/pump-alert-no-insulin.svg){width="125"}
+![pump alert - red exclamation point with phrase no insulin](../../setup/img/pump-alert-no-insulin.svg){width="125"}
 {align="center"}
 
 <font color ="orange">**Omnipod**</font>

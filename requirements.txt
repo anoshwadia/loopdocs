@@ -13,7 +13,7 @@ beautifulsoup4==4.14.3
     #   mkdocs-exporter
     #   mkdocs-htmlproofer-plugin
     #   mkdocs-unused-files
-bracex==2.6
+bracex==3.2.4
     # via wcmatch
 certifi==2026.10.19
     # via requests
@@ -130,7 +130,7 @@ requests==2.33.0
     #   mkdocs-material
 six==1.17.0
     # via python-dateutil
-soupsieve==2.9
+soupsieve==4.0
     # via beautifulsoup4
 super-collections==0.6.2
     # via mkdocs-macros-plugin
@@ -144,5 +144,5 @@ urllib3==2.8.0
     # via requests
 watchdog==6.0.0
     # via mkdocs
-wcmatch==10.1
+wcmatch==11.2
     # via mkdocs-include-markdown-plugin
