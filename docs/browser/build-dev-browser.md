@@ -46,9 +46,10 @@ Your `LoopWorkspace fork` is at `https://github.com/username/LoopWorkspace` wher
 
 If you're building `dev`, you can skip ahead to [Add `Branch`](#add-branch).  If you're building a feature branch, copy the branch name into your paste buffer to minimize typographical errors.
 
+The box below shows a placeholder name. Use the feature branch name announced in zulipchat or listed in the [Table of Active Branches](../version/development.md#table-of-active-branches){: target="_blank" }.
 
-``` { .bash .copy title="Branch to Add Tandem Mobi Support (open beta)" }
-feat/tandem-next-dev
+``` { .bash .copy title="Example Feature Branch Name" }
+feat/example-branch
 ```
 
 ### Add `Branch`
@@ -83,6 +84,14 @@ Look in this section for one-time changes for building `dev` with a browser that
 
 No one-time changes are required. This assumes you built main after the release of 3.6.
 
+!!! info "Browser Build Changes in the `dev` Branch"
+    The `dev` branch changes how the build actions work. You do not need to do anything, but you will see these differences in your Actions list:
+
+    * There is no automatic build; start `4. Build Loop` by hand at least once a month; see [Automatic Update & Build](#automatic-update-build)
+    * A normal `4. Build Loop` run has just two jobs, `Check status` and `Build`
+        * Certificates are fixed only when a build fails because of them; see [Automatic Certificates](automatic.md#automatic-certificates){: target="_blank" }
+    * The action named `zzz Phasing Out` (the `build_loop_auto.yml` file) is gone; most people never changed it, but if you added customization lines to that file, move them to `build_loop.yml`
+
 ### Build `Branch`
 
 > **We recommend most users leave their default branch as `main`.**
@@ -91,6 +100,8 @@ If you have one branch as default, for example `main`, and choose to build a dif
 
 ![build loop using github actions](img/action-04-build-loop.svg){width="700"}
 {align="center"}
+
+--8<-- "includes/bb-action-times.md"
 
 #### Refresh, Do Not Repeat
 
@@ -102,13 +113,17 @@ If you have one branch as default, for example `main`, and choose to build a dif
 
 ## Automatic Update & Build
 
-The [Automatic Update & Build](automatic.md){: target="_blank" } features are applied to the default branch of your repository. Normally this is the `main` branch. If you are a developer or tester who wants the `dev` branch to be built automatically, you must configure it as your default branch. Be aware that for this situation, you will not get automatic updates of released code.
+The [Automatic Update & Build](automatic.md){: target="_blank" } features are applied to the default branch of your repository. Normally this is the `main` branch. The `dev` branch has no automatic build, so making `dev` your default branch does not get you automatic builds of `dev`. It also means you no longer get automatic updates of released code.
 
 Most people should keep `main` as default and make a considered decision when to launch a manual build of the `dev` branch. At that time, it will automatically update to the latest `dev` commit unless you have modified your settings with special `Variables`: [Modify Automatic Building](automatic.md#modify-automatic-building){: target="_blank" }.
 
-> The automatic build actions should occur every Sunday. They do for all OS-AID apps except for *Loop*.  ([We do not know why.](https://github.com/orgs/community/discussions/181236)) 
+Your default branch is the branch your fork shows first. *GitHub* runs automatic builds only from that branch, so it decides which automatic build you get:
 
-> See [Manual Enable for Build Action](bb-errors.md#manual-enable-for-build-action-may-be-required){: target="_blank" }
+* **Default branch is `main`:** the schedule in `4. Build Loop` on `main` is used, and *GitHub* often disables it; see [Manual Enable for Build Action](bb-errors.md#manual-enable-for-build-action-may-be-required){: target="_blank" }
+    * When you build `dev` by hand, you still get the `dev` version of `4. Build Loop`, with its [new certificate handling](automatic.md#automatic-certificates){: target="_blank" }
+* **Default branch is `dev`:** there is no automatic build; `dev` has no schedule
+    * Start `4. Build Loop` by hand at least once a month; it updates your fork to the latest `dev` code and builds
+    * See [Automatic Build](automatic.md#automatic-build){: target="_blank" }
 
 ## Change Default `Branch`
 

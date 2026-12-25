@@ -14,7 +14,7 @@ Loopers can choose from multiple pumps and a simulator:
 
 === "Loop 3"
 
-    * [Omnipod](#omnipod-setup) (v3.14.11 or newer, v3.14.2 through .7 displayed "All Omnipod Types")
+    * [Omnipod](#omnipod-setup)
         * Omnipod Classic (Eros)
         * Omnipod DASH
         * Omnipod 5 (v3.14.7 or newer)
@@ -27,7 +27,7 @@ Loopers can choose from multiple pumps and a simulator:
 
 === "Loop 4"
 
-    --8<-- "includes/next-dev-note.md"
+    --8<-- "includes/loop4-dev-note.md"
 
     * [Omnipod](#omnipod-setup)
         * Omnipod Classic (Eros)
@@ -37,9 +37,9 @@ Loopers can choose from multiple pumps and a simulator:
     * [Minimed](#medtronic-setup)
         * Note: only some Medtronic Minimed pumps are compatible
         * Please refer to [Compatible Pump](../intro/pump.md#check-medtronic-pump-version) for additional details
-    * [Tandem Mobi](#tandem-mobi-setup) (**open beta; new pump manager, requires the `feat/tandem-next-dev` branch, use with care**)
+    * [Dana](#dana-setup)
+    * [Tandem Mobi](#tandem-mobi-setup) (open beta)
     * Insulin Pump Simulator
-    * Dana is not available for *Loop* 4 at this time
 
 !!! info "Omnipod Terms"
     The Loop app and LoopDocs use these terms. For any supported Pod Type, select `Omnipod` when choosing your pump.
@@ -70,31 +70,32 @@ Loopers can choose from multiple pumps and a simulator:
 
 === "Loop 4"
 
-    --8<-- "includes/next-dev-note.md"
+    --8<-- "includes/loop4-dev-note.md"
 
     Tap on Add Pump in the Settings screen. A full-screen chooser opens with the pumps grouped by manufacturer. Each one shows an icon and a list of the supported models.
 
     Tap on your Pump.
 
-    !!! abstract "Graphic needed"
-        A graphic of the *Loop* 4 pump chooser will be added here.
+    ![Loop 4 Settings screen: tap Add Pump to open the chooser with Omnipod, MiniMed, Medtrum Nano, Dana-i/RS, Tandem Mobi and Pump Simulator grouped by manufacturer](img/setting-add-pump-loop4.svg){width="500"}
+    {align="center"}
 
     Then continue with the appropriate section for your pump:
 
     * [Omnipod Setup](#omnipod-setup)
     * [Medtrum Nano Setup](#medtrum-nano-setup)
     * [Medtronic Minimed Setup](#medtronic-setup)
+    * [Dana Setup](#dana-setup)
     * [Tandem Mobi Setup](#tandem-mobi-setup)
 
-    !!! note "Feature Branch Pumps"
-        Tandem Mobi only appears in the list of pumps if you built the `feat/tandem-next-dev` branch.
+    !!! note "Tandem Mobi Open Beta"
+        Tandem Mobi support in the `dev` branch is an open beta. Read [Tandem Mobi Setup](#tandem-mobi-setup) before you add it.
 
 
 ## Omnipod Setup
 
 You will see the welcome screen for `Omnipod`. When done reading, tap on the blue Continue button.
 
-![graphic showing the welcome screen for all omnipod types](img/pod-setup.png){width="250"}
+![graphic showing the Omnipod welcome screen](img/pod-setup.png){width="250"}
 {align="center"}
 
 
@@ -350,7 +351,7 @@ The Medtronic status and commands available are shown in the [Pump Settings](../
 The Dana pumps work with the *Loop* app v3.14.15 and newer: Dana-i, Dana-i2 and DanaRS-v3.
 
 !!! note "*Loop* 4"
-    Dana is not available in the `next-dev` branch (*Loop* 4) at this time. This section applies to *Loop* 3.
+    Dana is supported in the `dev` branch. The setup steps in this section apply to both *Loop* 3 and *Loop* 4. In *Loop* 4, Dana is listed under SOOIL in the pump chooser.
 
 ### Check Dana Pump Version
 
@@ -496,17 +497,15 @@ The Tandem Mobi pump manager is called TandemKit. It is not affiliated with or s
 
 ### Before Testing Tandem Mobi
 
-You must build a feature branch to get Tandem Mobi support in Loop:
+You must build the `dev` branch to get Tandem Mobi support in Loop. See [Build with Browser: `dev`](../browser/build-dev-browser.md){: target="_blank" } or [Build with Mac: `dev`](../build/build-dev-mac.md){: target="_blank" }.
 
-* `feat/tandem-next-dev`
-* Please refer to [How to Build Feature Branches](../version/development.md#how-to-build-feature-branches){: target="_blank" }
+!!! warning "The `dev` Branch is *Loop* 4 Development Code"
+    The `dev` branch is development code for *Loop* 4. It includes changes beyond Tandem support.
 
-!!! warning "This Branch is Based on `next-dev`"
-    The `feat/tandem-next-dev` branch is built on `next-dev`, which is development code for *Loop* 4. It includes changes beyond Tandem support.
-
-    * Read [Status for `next-dev` Branch](../version/development.md#status-for-next-dev-branch){: target="_blank" } before you build
-    * You can return to released code (v3.14.12 or newer) after using `next-dev` without deleting the app
-    * However, TandemKit is only in the `feat/tandem-next-dev` branch: if you build any other branch, *Loop* cannot control your Mobi pump
+    * Read [Status for `dev` Branch](../version/development.md#status-for-dev-branch){: target="_blank" } before you build
+    * TandemKit is only in the `dev` branch: if you build `main`, *Loop* cannot control your Mobi pump
+    * If you were building `feat/tandem-next-dev`, switch to `dev`: the `feat/tandem-next-dev` branch is no longer updated
+        * Build `dev` over your existing app; your Tandem Mobi connection and configuration are kept
 
 ### When Testing Tandem Mobi
 
