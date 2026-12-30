@@ -3,9 +3,12 @@
 <span translate="no">Loop</span>&nbsp;can be built with a web browser using <span translate="no">GitHub Actions</span> and installed on your phone using the *TestFlight* app. This method works on any device with a browser (PC, Mac, tablet, or iPad) - no Mac computer required.
 
 !!! success "Same App, Different Method"
+    * If you are not sure which method to use, see [Choose How to Build](../build/build-overview.md){: target="_blank" }
     * If you prefer to use *Xcode* on your *Mac*, see [Build with *Mac*](../build/overview.md){: target="_blank" }
     * As long as you use the same *Apple Developer* account, the app you build is identical regardless of build method
     * When you install the app on your phone, settings and history are preserved; pump and CGM remain attached; selected Services are maintained
+
+--8<-- "includes/bb-mac-shortage.md"
 
 ## Is This Method Right for You?
 
@@ -62,26 +65,14 @@ If you're comfortable with GitHub and Apple Developer portals, use the condensed
 
 ## When to Run Actions
 
-You build the *Loop* app by starting *GitHub* actions: `1. Validate Secrets`, `2. Add Identifiers`, `3. Create Certificates` and `4. Build Loop`. Each one needs a build computer from *GitHub*, and *GitHub* has too few of them during US business hours.
+You build the *Loop* app by starting *GitHub* actions: `1. Validate Secrets`, `2. Add Identifiers`, `3. Create Certificates` and `4. Build Loop`.
 
-!!! warning "Start Actions Outside US Business Hours"
-    Plan your work so you start every action at one of the times below. Other steps, like collecting secrets or setting up *App Store Connect*, can be done at any time.
+* If you are new to *Loop*, building with a browser is not recommended right now (December 2026); use [Build with *Xcode* Cloud](../build/xcode-cloud.md){: target="_blank" } instead
+* If you already use *Loop*, start an action whenever you like; no time of day is better than another
+* If it fails because no Mac was free, try again later; it may take many tries
+* You can do the other steps, like collecting secrets, at any time
 
-    These are the current recommended times. They may change as *GitHub* changes.
-
-    | Time | Weekdays (Monday to Friday) | Weekend |
-    |:--|:--|:--|
-    | US Eastern | 8 pm to 4 am | any time |
-    | UTC | 01:00 to 09:00 | any time |
-
-    Outside the US Eastern time zone, use the UTC row and convert it to your local time.
-
-If you start an action at another time:
-
-* The action may wait about 15 minutes, then fail with the message "The job was not acquired by Runner of type hosted even after multiple attempts"
-* In the summary of the run, you may also see "GitHub was too busy to run this"
-* This only means *GitHub* had no free build computer; nothing is wrong with your setup or your secrets
-* Start the action again outside US business hours (currently weekdays 8 pm to 4 am US Eastern Time, or any time on the weekend)
+See [Browser Build Is Not Recommended Right Now](#github-mac-shortage).
 
 ---
 
@@ -143,7 +134,7 @@ Once your build completes successfully:
 !!! abstract "*GitHub* disables automatic update"
     *GitHub* is very likely to disable your [automatic build](automatic.md#manual-action-for-automatic-build){: target="_blank" } for the *Loop* app. The automatic build still works for other apps that use the same method, although the disable issue appears to be happening for some *Trio* builders (November 2026).
     
-    * Builders of the *Loop* app should just set a calendar reminder to do a manual build once a month so you always have a fresh build available in *TestFlight*.
+    * Builders of the *Loop* app should just set a calendar reminder to do a manual build once a month so you always have a fresh build available in *TestFlight*
 
 ### Customization
 

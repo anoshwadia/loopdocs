@@ -85,11 +85,9 @@ Look in this section for one-time changes for building `dev` with a browser that
 No one-time changes are required. This assumes you built main after the release of 3.6.
 
 !!! info "Browser Build Changes in the `dev` Branch"
-    The `dev` branch changes how the build actions work. You do not need to do anything, but you will see these differences in your Actions list:
+    The `dev` branch changes how the build actions work. You do not need to do anything, but you will see these differences from `main` in your Actions list:
 
     * There is no automatic build; start `4. Build Loop` by hand at least once a month; see [Automatic Update & Build](#automatic-update-build)
-    * A normal `4. Build Loop` run has just two jobs, `Check status` and `Build`
-        * Certificates are fixed only when a build fails because of them; see [Automatic Certificates](automatic.md#automatic-certificates){: target="_blank" }
     * The action named `zzz Phasing Out` (the `build_loop_auto.yml` file) is gone; most people never changed it, but if you added customization lines to that file, move them to `build_loop.yml`
 
 ### Build `Branch`
@@ -120,7 +118,6 @@ Most people should keep `main` as default and make a considered decision when to
 Your default branch is the branch your fork shows first. *GitHub* runs automatic builds only from that branch, so it decides which automatic build you get:
 
 * **Default branch is `main`:** the schedule in `4. Build Loop` on `main` is used, and *GitHub* often disables it; see [Manual Enable for Build Action](bb-errors.md#manual-enable-for-build-action-may-be-required){: target="_blank" }
-    * When you build `dev` by hand, you still get the `dev` version of `4. Build Loop`, with its [new certificate handling](automatic.md#automatic-certificates){: target="_blank" }
 * **Default branch is `dev`:** there is no automatic build; `dev` has no schedule
     * Start `4. Build Loop` by hand at least once a month; it updates your fork to the latest `dev` code and builds
     * See [Automatic Build](automatic.md#automatic-build){: target="_blank" }
@@ -184,7 +181,7 @@ Every time you open TestFlight on your phone and select the *Loop* app, it will 
 
 You have your choice:
 
-* You can manually go into TestFlight on your phone each time `main` is automatically built, Select Previous Builds, then choose 3.6.x and install the top listing
+* You can manually go into TestFlight on your phone each time `main` is automatically built, select **Versions & Build Groups**, then choose 3.6.x and install the top listing
 * You can log in at: [App Store Connect: Apps](https://appstoreconnect.apple.com/apps)
     * Select your *Loop* app
     * Click on the TestFlight tab

@@ -1,2 +1,4 @@
-!!! warning "Start Actions Outside US Business Hours"
-    *GitHub* is often too busy during US business hours to run an action, and the action fails. Currently, start actions on a weekday between 8 pm and 4 am US Eastern Time (01:00 to 09:00 UTC), or any time on the weekend. This applies to every action: `1. Validate Secrets`, `2. Add Identifiers`, `3. Create Certificates` and `4. Build Loop`. See [When to Run Actions](bb-overview.md#when-to-run-actions){: target="_blank" }.
+!!! warning "Building with a Browser Is Not Recommended Right Now"
+    **New to *Loop*?** Use [Build with *Xcode* Cloud](../build/xcode-cloud.md){: target="_blank" } instead (December 2026).
+
+    **Do you already build with a browser?** An action may fail because *GitHub* has no Mac free. Try again later; it may take many tries. See [Browser Build Is Not Recommended Right Now](bb-overview.md#github-mac-shortage){: target="_blank" }.
